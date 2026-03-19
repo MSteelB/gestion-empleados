@@ -17,10 +17,16 @@ import com.proyecto.gestionempleados.dto.EmpleadoRequestDTO;
 import com.proyecto.gestionempleados.dto.EmpleadoResponseDTO;
 import com.proyecto.gestionempleados.service.EmpleadoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController //Combina @Controller + @ResponseBody. Todo lo que devuelven los métodos se serializa automáticamente a JSON 
 @RequestMapping("/api/v1/empleados") //Prefijo común para todos los endpoints
+@Tag(name = "Empleados", description = "Operaciones de gestión de empleados") //Agrupa los endpoints con un nombre y descripcion en Swagger
 public class EmpleadoController {
     
     private final EmpleadoService empleadoService;
@@ -32,13 +38,20 @@ public class EmpleadoController {
     //GET /api/v1/empleados
     //ResponseEntity Permite controlar el código HTTP de la respuesta de forma explícita
     @GetMapping
+    @Operation(summary = "Obtener todos los empleados") //Titulo descriptivo de la operacion
+    @ApiResponse(responseCode = "200", description = "Lista de empleados recuperados") //Documenta cada respuesta http
     public ResponseEntity<List<EmpleadoResponseDTO>> findAll() {
         return ResponseEntity.ok(empleadoService.findAll());
     }
 
     // GET /api/v1/empleados/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<EmpleadoResponseDTO> findById(@PathVariable Long id) {
+    @Operation(summary = "Obtener empleado por ID")
+    @ApiResponses({ 
+        @ApiResponse(responseCode = "200", description = "Empleado encontrado"),
+        @ApiResponse(responseCode = "404", description = "Empleado no encontrado")
+    })
+    public ResponseEntity<EmpleadoResponseDTO> findById(@Parameter(description = "ID del empleado") @PathVariable Long id) { //@Parameter describe el parámetro de entrada
         return ResponseEntity.ok(empleadoService.findById(id));
     }
 
@@ -47,6 +60,11 @@ public class EmpleadoController {
     // Sin esto, las anotaciones @NotBlank del Record no tendrían efecto
     // HttpStatus.CREATED devuelve 201 si es correcto. Estandar Rest
     @PostMapping
+    @Operation(summary = "Crear nueva entidad empleado")
+    @ApiResponses({ 
+        @ApiResponse(responseCode = "201", description = "Empleado generado correctamente"),
+        @ApiResponse(responseCode = "400", description = "Datos de entrada no válidos")
+    })
     public ResponseEntity<EmpleadoResponseDTO> create(@Valid @RequestBody EmpleadoRequestDTO request) {
         EmpleadoResponseDTO created = empleadoService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
@@ -54,8 +72,14 @@ public class EmpleadoController {
 
     // PUT /api/v1/empleados/{id}
     @PutMapping("/{id}")
+    @Operation(summary = "Actualizar un empleado existente")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Empleado actualizado correctamente"),
+        @ApiResponse(responseCode = "404", description = "Empleado no encontrado"),
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos")
+    })
     public ResponseEntity<EmpleadoResponseDTO> update(
-            @PathVariable Long id,
+             @Parameter(description = "ID del empleado") @PathVariable Long id,
             @Valid @RequestBody EmpleadoRequestDTO request) {
         return ResponseEntity.ok(empleadoService.update(id, request));
     }
@@ -63,7 +87,12 @@ public class EmpleadoController {
     // DELETE /api/v1/empleados/{id}
     // Void + noContent(). Delete exitoso devuelve 204. No content sin cuerpo en respuesta
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    @Operation(summary = "Eliminar un empleado")
+    @ApiResponses({
+        @ApiResponse(responseCode = "204", description = "Empleado eliminado correctamente"),
+        @ApiResponse(responseCode = "404", description = "Empleado no encontrado")
+    })
+    public ResponseEntity<Void> delete( @Parameter(description = "ID del empleado") @PathVariable Long id) {
         empleadoService.delete(id);
         return ResponseEntity.noContent().build();
     }
