@@ -2,6 +2,8 @@ package com.proyecto.gestionempleados.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -65,6 +67,17 @@ public class EmpleadoServiceImpl implements EmpleadoService{
             throw new ResourceNotFoundException("Empleado no encontrado con id: " + id);
         }
         empleadoRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<EmpleadoResponseDTO> findAllPaginated(String departamento, Pageable pageable){
+        if(departamento != null && !departamento.isBlank()){
+            return empleadoRepository.findByDepartamentoContainingIgnoreCase(departamento, pageable)
+            .map(this::toResponseDTO);
+        }
+
+        return empleadoRepository.findAll(pageable).map(this::toResponseDTO);
     }
 
     //-----------------------------------

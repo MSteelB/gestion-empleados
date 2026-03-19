@@ -2,6 +2,10 @@ package com.proyecto.gestionempleados.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,6 +27,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController //Combina @Controller + @ResponseBody. Todo lo que devuelven los métodos se serializa automáticamente a JSON 
 @RequestMapping("/api/v1/empleados") //Prefijo común para todos los endpoints
@@ -96,4 +102,20 @@ public class EmpleadoController {
         empleadoService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/paginado")
+    @Operation(summary = "Obtener empleados paginados con filtro opcional de departamento")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Pagina de empleados obtenida correctamente")
+    })
+    public ResponseEntity<Page<EmpleadoResponseDTO>> findAllPaginated(
+        @Parameter(description = "Filtro de departamento (opcional)") @RequestParam(required = false) String departamento,
+        @Parameter(description = "Número de pagina") @RequestParam(defaultValue = "0") int page,
+        @Parameter(description = "Tamaño de pagina") @RequestParam(defaultValue="5") int size,
+        @Parameter(description = "Campo por el que se ordena") @RequestParam(defaultValue="apellidos") String sortBy) {
+        
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));    
+        return ResponseEntity.ok(empleadoService.findAllPaginated(departamento, pageable));
+    }
+    
 }
