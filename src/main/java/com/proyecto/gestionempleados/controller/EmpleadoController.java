@@ -31,6 +31,7 @@ public class EmpleadoController {
 
     //GET /api/v1/empleados
     //ResponseEntity Permite controlar el código HTTP de la respuesta de forma explícita
+    @GetMapping
     public ResponseEntity<List<EmpleadoResponseDTO>> findAll() {
         return ResponseEntity.ok(empleadoService.findAll());
     }

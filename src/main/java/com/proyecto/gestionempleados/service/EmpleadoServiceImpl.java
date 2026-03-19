@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.proyecto.gestionempleados.dto.EmpleadoRequestDTO;
 import com.proyecto.gestionempleados.dto.EmpleadoResponseDTO;
+import com.proyecto.gestionempleados.exception.ResourceNotFoundException;
 import com.proyecto.gestionempleados.model.Empleado;
 import com.proyecto.gestionempleados.repository.EmpleadoRepository;
 
@@ -38,19 +39,19 @@ public class EmpleadoServiceImpl implements EmpleadoService{
     }
 
     @Override
-    public EmpleadoResponseDTO create(EmpleadoResponseDTO request) {
+    public EmpleadoResponseDTO create(EmpleadoRequestDTO request) {
         Empleado empleado = toEntity(request);
         Empleado saved = empleadoRepository.save(empleado);
         return toResponseDTO(saved);
     }
 
     @Override
-    public EmpleadoResponseDTO update(Long id, EmpleadoResponseDTO request) {
+    public EmpleadoResponseDTO update(Long id, EmpleadoRequestDTO request) {
         Empleado empleado = empleadoRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Empleado no encontrado con id: " + id));
 
         empleado.setNombre(request.nombre());
-        empleado.setApellidos(request.apellido());
+        empleado.setApellido(request.apellidos());
         empleado.setEmail(request.email());
         empleado.setDepartamento(request.departamento());
         empleado.setFechaAlta(request.fechaAlta());
