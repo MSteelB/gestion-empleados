@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public record EmpleadoResponseDTO(
     Long id,
     String nombre,
-    String apellido,
+    String apellidos,
     String email,
     String departamento,
     LocalDate fechaAlta

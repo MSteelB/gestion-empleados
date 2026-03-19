@@ -51,7 +51,7 @@ public class EmpleadoServiceImpl implements EmpleadoService{
             .orElseThrow(() -> new ResourceNotFoundException("Empleado no encontrado con id: " + id));
 
         empleado.setNombre(request.nombre());
-        empleado.setApellido(request.apellidos());
+        empleado.setApellidos(request.apellidos());
         empleado.setEmail(request.email());
         empleado.setDepartamento(request.departamento());
         empleado.setFechaAlta(request.fechaAlta());
@@ -74,7 +74,7 @@ public class EmpleadoServiceImpl implements EmpleadoService{
         return new EmpleadoResponseDTO(
             empleado.getId(),
             empleado.getNombre(),
-            empleado.getApellido(),
+            empleado.getApellidos(),
             empleado.getEmail(),
             empleado.getDepartamento(),
             empleado.getFechaAlta()
@@ -84,7 +84,7 @@ public class EmpleadoServiceImpl implements EmpleadoService{
     private Empleado toEntity(EmpleadoRequestDTO dto){
         Empleado empleado = new Empleado();
         empleado.setNombre(dto.nombre());
-        empleado.setApellido(dto.apellidos());
+        empleado.setApellidos(dto.apellidos());
         empleado.setEmail(dto.email());
         empleado.setDepartamento(dto.departamento());
         empleado.setFechaAlta(dto.fechaAlta());

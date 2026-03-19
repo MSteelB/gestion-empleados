@@ -23,7 +23,7 @@ public class Empleado {
 
     @NotBlank(message = "el apellido no puede estar vacío")
     @Column(nullable = false, length =50)
-    private String apellido;
+    private String apellidos;
 
     @Email(message = "El formato del email no es válido")
     @NotBlank(message = "el email no puede estar vacío")
@@ -44,10 +44,10 @@ public class Empleado {
 
     public Empleado() {}
 
-    public Empleado (long id, String nombre, String apellido, String email, String departamento, LocalDate fechaAlta){
+    public Empleado (long id, String nombre, String apellidos, String email, String departamento, LocalDate fechaAlta){
         this.id = id;
         this.nombre = nombre;
-        this.apellido = apellido;
+        this.apellidos = apellidos;
         this.email = email;
         this.departamento = departamento;
         this.fechaAlta = fechaAlta;
@@ -62,8 +62,8 @@ public class Empleado {
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
-    public String getApellido() { return apellido; }
-    public void setApellido(String apellido) { this.apellido = apellido; }
+    public String getApellidos() { return apellidos; }
+    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
