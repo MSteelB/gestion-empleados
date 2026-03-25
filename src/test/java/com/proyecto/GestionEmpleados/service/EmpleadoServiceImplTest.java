@@ -101,7 +101,7 @@ public class EmpleadoServiceImplTest {
         when(empleadoRepository.findById(99L)).thenReturn(Optional.empty());
 
         // Accion
-        assertThatThrownBy(() -> empleadoService.findById(99L))
+        assertThatThrownBy(() -> empleadoService.findById(99L)) // Verifica que un bloque de código lanza una excepción concreta
             .isInstanceOf(ResourceNotFoundException.class)
             .hasMessageContaining("99");
     }
